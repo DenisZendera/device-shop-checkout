@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Device Shop Checkout | devChallenges.io</title>
+
+    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: inter, sans-serif;
+      }
+
+      :root{
+        --header-bg: lightcoral;
+        --main-bg: #F3F4F6;
+        --thumbnail-bg: #FFFFFF;
+        --small-fnt-color: #394150;
+        --background-cl: #1D1D1F;
+        --body-color: #E5E7EB;
+      }
+ 
+      body {
+        
+        background-color: var(--body-color);
+        display: grid;
+        justify-content: center;
+        grid-template-columns: 1fr;
+        grid-template-rows: 22vh auto;
+        grid-template-areas: 
+        "h"
+        "c"
+        "f";
+      }
+
+
+      header{
+        grid-area: h;
+        background-image: url(resources/background-image@2x.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 15vh;
+        display: flex;
+        justify-content: center;
+      }
+
+      .checkout-header{
+        display: flex;
+        height: fit-content;
+        align-items: center;
+        column-gap: 0.4rem;
+        margin-top: 3%;
+      }
+
+      .checkout{
+        color: var(--thumbnail-bg);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .bg{
+        font-size: 12px;
+        color: var(--main-bg);
+        background-color: var(--background-cl);
+        display: flex;
+        justify-content: center;
+        height: fit-content;
+        padding: 5px;
+        border-radius: 15px;
+      }
+
+      main{
+        margin-top: 10%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        grid-area: c;
+        margin-left: 2.5%;
+        margin-right: 2.5%;
+        grid-row-start: 1;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .main-content{ 
+        background-color: var(--main-bg);
+        height: auto;
+        width: 100%;        
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .device-list{
+        display: flex;
+        column-gap: 1rem;
+        margin-bottom: 0.8rem;
+        grid-area: box-1;
+      }
+
+      .left-side{
+        width: 22%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .thumbnail{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--thumbnail-bg);
+        width: 200%;
+        height: 85%;
+        border-radius: 5%;
+      }
+
+      .product-img{
+        height: 80%;
+        padding: 0.2em;
+      }
+
+      .product-info{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .product-hd{
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top-line,
+      .product-ft{    
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .top-line p{
+        font-weight: 600;
+      }
+
+      .product-color,
+      .product-no{
+        color: var(--small-fnt-color);
+      }
+
+      .contact-info{
+        margin-top: 0.8rem;
+      }
+
+      .input-Elem{
+        display: flex;
+        justify-content: space-between; 
+        column-gap: 0.5rem;
+      }
+
+      .coupon-box{
+        padding: 0.8rem;
+        font-size: 1rem;
+        width: 82%;
+        outline: none;
+        background-color: var(--thumbnail-bg);
+        border: none;
+        border-radius: 5px;
+
+      }
+
+      .coupon-box::placeholder{
+        color: var(--small-fnt-color);
+      }
+
+      .submit-btn,.form-submit{
+        cursor: pointer;
+        padding: 0.2rem;
+        border: none;
+        background-color: var(--background-cl);
+        color: var(--main-bg);
+        border-radius: 5px;
+      }
+
+      .sale-summary{
+        display: flex;
+        flex-direction: column;
+        margin-top: 1.8rem;
+        row-gap: 0.4rem;
+      }
+
+      .sale-list,
+      .total-sale{
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .sale-list p,
+      .total-sale p{
+        color: var(--small-fnt-color);
+      }
+
+      .total-sale p{
+        color: var(--background-cl);
+        font-weight: 600;
+      }
+
+      hr{
+        height: 1px;
+        border: none;
+        background-color: #D2D5DA;  
+      }
+
+      .customer-info{
+        display: flex;
+        height: fit-content;
+        flex-direction: column;
+        padding: 1rem;
+        background-color: var(--thumbnail-bg);
+        grid-area: box-2;
+      }
+
+      .info-header{
+        margin-bottom: 2rem;
+        font-weight: 600;
+      }
+
+      .info-elem{
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+      }
+
+      .name-box,.postal,
+      #country{
+        padding: 0.8rem;
+        font-size: 1rem;
+        width: 100%;
+        outline: none;
+        background-color: var(--thumbnail-bg);
+        border: none;
+        border-radius: 5px; 
+        background-color: var(--body-color);
+        margin-bottom: 20px;
+      }
+      
+      .country-postal{
+        display: flex;
+        justify-content: space-between;
+        column-gap: 10px;
+        min-width: 100%;
+      }
+
+      .cp-left, .cp-right{
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+      }
+
+      .form-submit{
+        width: 100%;
+        height: auto;
+        padding: 1rem;
+      }
+
+      @media (min-width: 520px) and (max-width: 1024px){
+        header{
+          height: 25vh;
+        }
+
+        main{
+          display: grid;
+          height: 80vh;
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-areas: 
+          "box-1 box-2";
+        }
+
+        .main-content{
+          row-gap: 2vh;
+        }
+        
+        .sale-summary{
+          row-gap: 15px;
+        }
+
+        .customer-info{
+          height: 100%;
+        }
+
+        .form-submit{
+        margin-top: 8px;}
+      }
+
+      @media (min-width: 1025px){
+        header{
+          height: 25vh;
+        }
+
+        main{
+          display: grid;
+          margin-top: 7%;
+          height: 80vh;
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-areas: 
+          "box-1 box-2";
+        }
+
+        .main-content{
+          padding: 2rem;
+          row-gap: 2vh;
+        }
+        
+        .sale-summary{
+          row-gap: 15px;
+        }
+
+        .customer-info{
+          padding: 2rem;
+          height: 100%;
+        }
+
+        .form-submit{
+        margin-top: 8px;}
+      }
+
+      .author-info {
+        grid-area: f;
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: rgb(55, 65, 81);
+      }
+
+      .author-info a {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!--     
+    Checkout
+    
+    3 items
+    
+    iPhone 12 Pro
+    
+    Golden
+    
+    $999.00
+    
+    x 1
+    
+    Apple Watch
+    
+    Blue
+    
+    $399.00
+    
+    iMac
+    
+    Green
+    
+    $1199.00
+    
+    Enter coupon code
+    
+    Apply Coupon
+    
+    Sub total
+    
+    $2597.00
+    
+    Tax
+    
+    $623.28
+    
+    Total
+    
+    $3220.28
+    
+    Contact Information
+    
+    First & Last name
+    
+    Enter first & last name
+    
+    Email Address
+    
+    Enter email address
+    
+    Country
+    
+    Finland
+    
+    Postal Code
+    
+    00270
+    
+    Continue
+     -->
+    <header>
+      <span class="checkout-header">
+        <p class="checkout">Checkout</p>
+        <p class="bg">3 ITEMS</p>
+      </span>
+    </header>
+
+      <main>
+          <div class="main-content">
+            <div class="device-list">
+              <span class="left-side">
+                <span class="thumbnail">
+                  <img class="product-img" alt="" src="resources/Gold.png">
+                </span>
+              </span>
+              
+              <span class="product-info">
+                <span class="product-hd">
+                  <span class="top-line">
+                    <p class="product-name">iPhone 12 Pro</p>
+                    <p class="product-price">$999.00</p>
+                  </span>
+                  <p class="product-color">Golden</p>
+                </span>
+                
+                <span class="product-ft">
+                  <p class="product-no">x 1</p>
+                  <img style="filter: brightness(80%) saturate(100%);" alt="" src="resources/close-icon.svg">
+                </span>
+              </span>
+            </div>
+
+            <div class="device-list">
+              <span class="left-side">
+                <span class="thumbnail">
+                  <img class="product-img" alt="" src="resources/Apple-watch.png">
+                </span>
+              </span>
+              
+              <span class="product-info">
+                <span class="product-hd">
+                  <span class="top-line">
+                    <p class="product-name">Apple Watch</p>
+                    <p class="product-price">$399.00</p>
+                  </span>
+                  <p class="product-color">Blue</p>
+                </span>
+                
+                <span class="product-ft">
+                  <p class="product-no">x 1</p>
+                  <img style="filter: brightness(80%) saturate(100%);" alt="" src="resources/close-icon.svg">
+                </span>
+              </span>
+            </div>
+
+            <div class="device-list last-product">
+              <span class="left-side">
+                <span class="thumbnail">
+                  <img class="product-img" alt="" src="resources/iMac.png">
+                </span>
+              </span>
+              
+              <span class="product-info">
+                <span class="product-hd">
+                  <span class="top-line">
+                    <p class="product-name">iMac</p>
+                    <p class="product-price">$1199.00</p>
+                  </span>
+                  <p class="product-color">Green</p>
+                </span>
+                
+                <span class="product-ft">
+                  <p class="product-no">x 1</p>
+                  <img style="filter: brightness(80%) saturate(100%);" alt="" src="resources/close-icon.svg">
+                </span>
+              </span>
+            </div>
+            <hr>
+
+            <div class="contact-info">
+              <form class="input-Elem">
+                <input class="coupon-box" type="text" placeholder="Enter coupon code">
+                <input class="submit-btn" type="submit" value="Apply Coupon">
+              </form>
+
+              <div class="sale-summary">
+                <span class="sale-list">
+                  <p>Sub total</p>
+                  <p>$2597.00</p>
+                </span>
+                <span class="sale-list">
+                  <p>Tax</p>
+                  <p>$623.28</p>
+                </span>
+                <span class="total-sale">
+                  <p>Total</p>
+                  <p>$3220.28</p>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-info">
+              <p class="info-header">
+                Contact Information
+              </p>
+
+              <form>
+                  <span class="info-elem">
+                    <label for="name">First & Last name</label>
+                    <input class="name-box" type="text" id="name" name="name" placeholder="Enter first & last name">
+                  </span>
+
+                  <span class="info-elem">
+                    <label for="email">Email Address</label>
+                    <input class="name-box" type="email" id="email" name="name" placeholder="Enter email address">
+                  </span>
+
+                  <div class="country-postal">
+                    <span class="cp-left">
+                      <label for="country">Country</label>
+                      <select id="country" class="drop-down">
+                        <option>Finland</option>
+                        <option>Zimbabwe</option>
+                        <option>Canada</option>
+                      </select>
+                    </span>
+                    
+                    <span class="cp-right">
+                      <label for="postal">Postal Code</label>
+                      <input class="postal" id="postal" placeholder="00270">
+                    </span>
+                  </div>
+                <input class="form-submit" type="submit" value="Continue">
+            </form>
+          </div>
+        </div>
+      </main>
+
+    
+    <div class="author-info">
+      Coded by <a href="#">Denis</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
+        >devChallenges.io</a
+      >.
+    </div>
+  </body>
+</html>
